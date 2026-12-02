@@ -15,11 +15,20 @@ export async function createSemantic(discovery: Discovery): Promise<Semantic> {
     moduleResolution: ts.ModuleResolutionKind.Bundler,
   };
   const sources = new Map<string, ts.SourceFile>();
-  for (const [file, text] of discovery.sources)
-    sources.set(
-      path.resolve(file),
-      ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true),
-    );
+  for (const [file, text] of discovery.sources) {
+    try {
+      sources.set(
+        path.resolve(file),
+        ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true),
+      );
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
+      discovery.issues.push({
+        file: path.relative(discovery.root, file),
+        message: 'Source exceeds parser nesting capacity; analysis incomplete',
+      });
+    }
+  }
   function resolve(
     specifier: string,
     containing: string,
@@ -418,8 +427,15 @@ export class Semantic {
       decl.parent.parent.initializer
     ) {
       const base = this.origin(decl.parent.parent.initializer, depth + 1);
-      if (base && ts.isObjectBindingPattern(decl.parent))
-        return `${base}.${(decl.propertyName ?? decl.name).getText()}`;
+      if (base && ts.isObjectBindingPattern(decl.parent)) {
+        const property = decl.propertyName ?? decl.name;
+        const name = ts.isComputedPropertyName(property)
+          ? this.value(property.expression, depth + 1)
+          : ts.isIdentifier(property) || ts.isStringLiteralLike(property)
+            ? property.text
+            : undefined;
+        if (typeof name === 'string') return `${base}.${name}`;
+      }
     }
     const init = this.initializer(node, depth + 1);
     return init && init !== node ? this.origin(init, depth + 1) : undefined;
@@ -459,6 +475,14 @@ export class Semantic {
   }
 }
 export function visit(node: ts.Node, action: (node: ts.Node) => void): void {
-  action(node);
-  ts.forEachChild(node, (child) => visit(child, action));
+  const stack = [node];
+  while (stack.length) {
+    const current = stack.pop()!;
+    action(current);
+    const children: ts.Node[] = [];
+    ts.forEachChild(current, (child) => {
+      children.push(child);
+    });
+    for (let i = children.length - 1; i >= 0; i--) stack.push(children[i]!);
+  }
 }

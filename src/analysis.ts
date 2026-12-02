@@ -14,6 +14,14 @@ import type {
   Confidence,
   Location,
 } from './types.js';
+function urlProtocol(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined;
+  try {
+    return new URL(value).protocol;
+  } catch {
+    return undefined;
+  }
+}
 export function location(root: string, node: ts.Node): Location {
   const file = node.getSourceFile();
   const start = file.getLineAndCharacterOfPosition(node.getStart(file));
@@ -364,7 +372,10 @@ export function analyze(
                 webviewTag: true,
                 enableRemoteModule: true,
               };
-              if (key in unsafe && semantic.value(value) === unsafe[key])
+              if (
+                Object.hasOwn(unsafe, key) &&
+                semantic.value(value) === unsafe[key]
+              )
                 emit(
                   'IPC005',
                   value,
@@ -372,7 +383,10 @@ export function analyze(
                   'static',
                   'high',
                 );
-              else if (key in unsafe && semantic.value(value) === undefined)
+              else if (
+                Object.hasOwn(unsafe, key) &&
+                semantic.value(value) === undefined
+              )
                 emit(
                   'IPC008',
                   value,
@@ -526,7 +540,7 @@ export function analyze(
       }
       if (origin === 'electron.shell.openExternal') {
         const url = semantic.value(node.arguments[0]);
-        if (typeof url !== 'string' || !/^https:\/\//i.test(url))
+        if (urlProtocol(url) !== 'https:')
           emit(
             'IPC006',
             node,
@@ -542,7 +556,7 @@ export function analyze(
         const url = semantic.value(node.arguments[0]);
         // Receiver provenance is deliberately required; unrelated loadURL methods are ignored.
         const browserWindow = isWindow(node.expression.expression);
-        if (browserWindow && typeof url === 'string' && /^http:\/\//i.test(url))
+        if (browserWindow && urlProtocol(url) === 'http:')
           emit(
             'IPC009',
             node,

@@ -30,7 +30,8 @@
         "minLength": 1,
         "maxLength": 512,
         "pattern": "^[^!]"
-      }
+      },
+      "maxItems": 1000
     },
     "positiveInteger": {
       "type": "integer",
@@ -44,14 +45,26 @@
       "minItems": 1,
       "maxItems": 100,
       "uniqueItems": true,
-      "items": { "type": "string", "minLength": 1, "maxLength": 512 }
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512
+      }
     },
-    "include": { "$ref": "#/definitions/patterns" },
-    "exclude": { "$ref": "#/definitions/patterns" },
+    "include": {
+      "$ref": "#/definitions/patterns"
+    },
+    "exclude": {
+      "$ref": "#/definitions/patterns"
+    },
     "rules": {
       "type": "object",
-      "propertyNames": { "$ref": "#/definitions/ruleId" },
-      "additionalProperties": { "$ref": "#/definitions/severity" }
+      "propertyNames": {
+        "$ref": "#/definitions/ruleId"
+      },
+      "additionalProperties": {
+        "$ref": "#/definitions/severity"
+      }
     },
     "suppressions": {
       "type": "array",
@@ -60,15 +73,34 @@
         "additionalProperties": false,
         "required": ["ruleId", "file"],
         "properties": {
-          "ruleId": { "$ref": "#/definitions/ruleId" },
-          "file": { "type": "string", "minLength": 1 },
-          "reason": { "type": "string" }
+          "ruleId": {
+            "$ref": "#/definitions/ruleId"
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512,
+            "pattern": "^[^!]"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 1024
+          }
         }
-      }
+      },
+      "maxItems": 1000
     },
-    "electronVersion": { "$ref": "#/definitions/positiveInteger" },
-    "maxFiles": { "$ref": "#/definitions/positiveInteger" },
-    "maxFileBytes": { "$ref": "#/definitions/positiveInteger" },
-    "maxTotalBytes": { "$ref": "#/definitions/positiveInteger" }
+    "electronVersion": {
+      "$ref": "#/definitions/positiveInteger"
+    },
+    "maxFiles": {
+      "$ref": "#/definitions/positiveInteger"
+    },
+    "maxFileBytes": {
+      "$ref": "#/definitions/positiveInteger"
+    },
+    "maxTotalBytes": {
+      "$ref": "#/definitions/positiveInteger"
+    }
   }
 }

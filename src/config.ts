@@ -1,4 +1,4 @@
-import { readFile, lstat } from 'node:fs/promises';
+import { readInput } from './input.js';
 import path from 'node:path';
 import ts from 'typescript';
 import { slash } from './paths.js';
@@ -70,6 +70,7 @@ export function validateConfig(value: unknown): Config {
     if (
       patterns !== undefined &&
       (!Array.isArray(patterns) ||
+        patterns.length > 1000 ||
         !patterns.every(
           (p) =>
             typeof p === 'string' &&
@@ -95,7 +96,7 @@ export function validateConfig(value: unknown): Config {
     }
   }
   if (value.suppressions !== undefined) {
-    if (!Array.isArray(value.suppressions))
+    if (!Array.isArray(value.suppressions) || value.suppressions.length > 1000)
       throw new Error('suppressions must be an array');
     for (const item of value.suppressions) {
       if (
@@ -103,6 +104,9 @@ export function validateConfig(value: unknown): Config {
         typeof item.ruleId !== 'string' ||
         typeof item.file !== 'string' ||
         !item.file ||
+        item.file.length > 512 ||
+        item.file.startsWith('!') ||
+        (typeof item.reason === 'string' && item.reason.length > 1024) ||
         (item.reason !== undefined && typeof item.reason !== 'string') ||
         Object.keys(item).some((k) => !['ruleId', 'file', 'reason'].includes(k))
       )
@@ -130,12 +134,7 @@ export async function readJson(
   file: string,
   allowComments = false,
 ): Promise<unknown> {
-  const stat = await lstat(file);
-  if (!stat.isFile() || stat.isSymbolicLink() || stat.size > 1024 * 1024)
-    throw new Error(
-      'JSON configuration must be a regular file of at most 1 MiB',
-    );
-  const text = await readFile(file, 'utf8');
+  const text = await readInput(file, 1024 * 1024);
   if (allowComments) {
     const parsed = ts.parseConfigFileTextToJson(file, text);
     if (parsed.error)
