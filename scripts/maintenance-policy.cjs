@@ -70,6 +70,7 @@ function approvedPatch(base, head, oldLock, newLock, files) {
     } else if (
       (before && before.dev !== true) ||
       (after && after.dev !== true) ||
+      (after?.hasInstallScript === true && before?.hasInstallScript !== true) ||
       (after?.resolved &&
         !after.resolved.startsWith('https://registry.npmjs.org/'))
     )

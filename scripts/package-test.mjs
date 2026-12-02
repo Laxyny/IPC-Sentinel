@@ -12,8 +12,9 @@ const npm = (args, cwd = process.cwd()) =>
     stdio: ['ignore', 'pipe', 'pipe'],
   });
 const packed = JSON.parse(npm(['pack', '--json', '--ignore-scripts']))[0];
+const metadata = JSON.parse(await readFile('package.json', 'utf8'));
 assert.equal(packed.name, 'ipc-sentinel');
-assert.equal(packed.version, '0.2.0');
+assert.equal(packed.version, metadata.version);
 for (const file of packed.files)
   assert(
     /^(dist\/|docs\/|README\.md$|LICENSE$|CHANGELOG\.md$|SECURITY\.md$|package\.json$|ipc-sentinel\.schema\.json$)/.test(
@@ -23,7 +24,6 @@ for (const file of packed.files)
   );
 assert(packed.files.some((f) => f.path === 'dist/index.d.ts'));
 assert(packed.files.some((f) => f.path === 'dist/cli.js'));
-const metadata = JSON.parse(await readFile('package.json', 'utf8'));
 assert.equal(metadata.version, packed.version);
 const temp = await mkdtemp(path.join(os.tmpdir(), 'ipc-sentinel-package-'));
 await writeFile(
@@ -129,7 +129,7 @@ const shim = path.join(
 await access(shim);
 assert.equal(
   npm(['exec', '--offline', '--', 'ipc-sentinel', '--version'], temp).trim(),
-  '0.2.0',
+  metadata.version,
 );
 const dry = JSON.parse(
   npm([
@@ -145,8 +145,9 @@ const dry = JSON.parse(
     'public',
   ]),
 );
-assert(dry['ipc-sentinel@0.2.0'] || dry.id === 'ipc-sentinel@0.2.0');
-const dryPackage = dry['ipc-sentinel@0.2.0'] ?? dry;
+const packageId = `${metadata.name}@${metadata.version}`;
+assert(dry[packageId] || dry.id === packageId);
+const dryPackage = dry[packageId] ?? dry;
 assert.equal(dryPackage.integrity, packed.integrity);
 assert.equal(dryPackage.files.length, packed.files.length);
 console.log(

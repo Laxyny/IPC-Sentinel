@@ -3,6 +3,7 @@ import { mkdtemp, readFile, mkdir, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { version } from '../src/index.js';
 const cli = path.resolve('dist/cli.js');
 const run = (...args: string[]) =>
   spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });
@@ -48,7 +49,7 @@ describe('built CLI', () => {
   });
   it('documents commands and returns its real version', () => {
     expect(run('--help').stdout).toContain('--fail-on');
-    expect(run('--version').stdout.trim()).toBe('0.2.0');
+    expect(run('--version').stdout.trim()).toBe(version);
     expect(run('rules').stdout).toContain('IPC009');
     expect(run('explain', 'IPC001').status).toBe(0);
   });
