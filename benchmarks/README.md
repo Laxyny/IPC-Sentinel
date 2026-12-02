@@ -15,6 +15,8 @@ node benchmarks/run.mjs --output .bench/my-results.json
 
 For a trusted built comparison implementation, pass `--implementation /absolute/path/dist/index.js`. The audit baseline is the actual npm `ipc-sentinel@0.2.0` distribution (integrity recorded in the audit report). Workers load the scanner, **never** the scenario modules. No network is needed for the synthetic benchmark. JSON and Markdown outputs go to `.bench/`; pass an output path ending in `.json`. Sources and labels are separate JSON documents. Generated temporary project directories contain only source files and neutral case IDs, not ground-truth labels. No benchmark-specific logic exists in the scanner.
 
+The npm benchmark command now builds its prerequisites explicitly; the separate build above is optional for that command, but required before direct `node benchmarks/run.mjs`. Finalization evidence is recorded separately in `validation/audit/finalization-*.json`; the original corpus, labels, accepted mismatches and initial measurements are preserved.
+
 ## Ground truth and matching
 
 There are 39 scenarios: 28 binary finding decisions, nine manual-review/uncertainty cases, and two explicitly unsupported challenges. Security decisions (17) are kept separate from architectural decisions (8), review-rule negatives (2), and an incomplete-analysis negative (1). Sources cover TS, CommonJS, JavaScript main/preload/renderer files, aliases, wrappers, event forwarding, unsafe and safe preferences, HTTP/HTTPS, malformed input, guarded sinks, dynamic channels and mutation/receiver limitations.

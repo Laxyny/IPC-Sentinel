@@ -2,6 +2,9 @@
 
 ## 0.2.1 - Unreleased
 
+- Make compiled-test prerequisites deterministic with one Vitest global build and independent clean-checkout checks for test, coverage, full validation, benchmark and packed installation commands.
+- Reuse discovery metadata instead of a duplicate `lstat`, retaining all file boundaries and change checks, with replacement/growth regression coverage.
+
 - Bound actual source/configuration reads, check file identity and canonical source containment, and limit directory depth and configuration collections.
 - Report observed parser nesting exhaustion as incomplete analysis instead of throwing an uncaught RangeError; use iterative shared AST traversal.
 - Resolve quoted/computed string Electron destructuring aliases; normalize static URL protocols and ignore inherited Object.prototype preference names.
