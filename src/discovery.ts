@@ -125,6 +125,7 @@ export async function discover(
             (config.maxTotalBytes ?? 32 * 1024 * 1024) - bytes,
           ),
           root,
+          stat,
         );
         bytes += Buffer.byteLength(text);
         sources.set(file, text);

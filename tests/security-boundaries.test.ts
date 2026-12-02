@@ -1,4 +1,12 @@
-import { mkdtemp, mkdir, writeFile, symlink, access } from 'node:fs/promises';
+import {
+  mkdtemp,
+  mkdir,
+  writeFile,
+  symlink,
+  access,
+  lstat,
+  rename,
+} from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import { it, expect } from 'vitest';
@@ -7,6 +15,20 @@ import { readInput } from '../src/input.js';
 import { execFileSync } from 'node:child_process';
 
 const project = () => mkdtemp(path.join(os.tmpdir(), 'ipc-boundary-'));
+it('rejects a replaced or grown file when reusing the discovery snapshot', async () => {
+  const root = await project();
+  const file = path.join(root, 'app.js');
+  await writeFile(file, 'original');
+  const snapshot = await lstat(file);
+  await rename(file, path.join(root, 'original.js'));
+  await writeFile(file, 'replacement');
+  await expect(readInput(file, 100, root, snapshot)).rejects.toThrow('changed');
+  const replacement = await lstat(file);
+  await writeFile(file, 'x'.repeat(101));
+  await expect(readInput(file, 100, root, replacement)).rejects.toThrow(
+    'changed',
+  );
+});
 it('scans with network and process creation APIs forbidden in an isolated runtime', async () => {
   const root = await project();
   await writeFile(

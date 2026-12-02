@@ -1,4 +1,4 @@
-import { constants } from 'node:fs';
+import { constants, type Stats } from 'node:fs';
 import { lstat, open, realpath } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -16,10 +16,13 @@ export async function readInput(
   file: string,
   limit: number,
   root?: string,
+  discovered?: Stats,
 ): Promise<string> {
   if (root && !inside(root, await realpath(file)))
     throw new Error('Input escapes scan root');
-  const before = await lstat(file);
+  // Discovery's earlier snapshot is at least as conservative for identity
+  // comparison as re-statting here. All handle/containment checks still run.
+  const before = discovered ?? (await lstat(file));
   if (!before.isFile() || before.isSymbolicLink() || before.size > limit)
     throw new Error('Input must be a regular file within the byte limit');
   const handle = await open(
