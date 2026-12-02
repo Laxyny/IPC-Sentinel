@@ -4,6 +4,8 @@ Use Node.js 22.13+ or 24 LTS and npm 11.6.4. Clone the repository, run `npm ci`,
 
 For a rule change, include a realistic insecure fixture, a secure counterexample, accurate locations, expected confidence, and documented limitations. Prefer conservative findings to unsupported vulnerability claims. Add a regression test for each correctness bug. Preserve stable rule IDs. Do not execute target source or add scan-time network traffic. Keep production dependencies small and pinned.
 
+Run `npm run benchmark:security -- --check` after `npm run build`. The original corpus, labels, matching policy and limitations are documented in `benchmarks/README.md`. Ground-truth changes require a behavioral justification; never relabel a miss to improve a score. Review and unsupported cases are retained separately. Do not copy external benchmark cases or implementations.
+
 Use professional English without emojis. Follow Conventional Commits and keep changes reviewable. Update rule documentation, configuration schema, changelog and public examples when behavior changes. Formatting, linting, strict type checks, tests, build, packed consumer tests and dependency audit must pass before release.
 
 Report normal bugs through GitHub issues with minimized source, configuration and observed/expected findings. Do not attach secrets or proprietary application source. Report sensitive vulnerabilities through the process in SECURITY.md.

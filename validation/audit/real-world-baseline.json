@@ -1,0 +1,63 @@
+{
+  "node": "v24.22.1",
+  "platform": "win32",
+  "implementation": "npm ipc-sentinel@0.2.0",
+  "projects": [
+    {
+      "name": "electron-minimal-repro",
+      "repository": "https://github.com/electron/minimal-repro.git",
+      "commit": "1e3a9803707b420fe8ee1ef0cceb5a7d1106c17a",
+      "license": "CC0-1.0",
+      "architecture": "Plain JavaScript official reproduction template",
+      "electron": "^44.5.1",
+      "files": 3,
+      "endpoints": 0,
+      "complete": true,
+      "elapsedMs": 53,
+      "peakRssMiB": 94,
+      "rssMiB": 94
+    },
+    {
+      "name": "electron-vite-react",
+      "repository": "https://github.com/electron-vite/electron-vite-react.git",
+      "commit": "18d31d5dcfe6637aa1dd6699babcab1849c83f98",
+      "license": "MIT",
+      "architecture": "TypeScript, React, Vite, electron-builder",
+      "electron": "^42.1.0",
+      "files": 15,
+      "endpoints": 8,
+      "complete": true,
+      "elapsedMs": 138,
+      "peakRssMiB": 107,
+      "rssMiB": 104
+    },
+    {
+      "name": "electron-fiddle",
+      "repository": "https://github.com/electron/fiddle.git",
+      "commit": "a63225b53664fd750828c29aa35de4b4d0eb0b28",
+      "license": "MIT",
+      "architecture": "TypeScript, React, Electron Forge, channel registry, multiple windows",
+      "electron": "^42.3.3",
+      "files": 290,
+      "endpoints": 66,
+      "complete": false,
+      "elapsedMs": 1143,
+      "peakRssMiB": 272,
+      "rssMiB": 272
+    },
+    {
+      "name": "signal-desktop",
+      "repository": "https://github.com/signalapp/Signal-Desktop.git",
+      "commit": "5c1a030485ea64a1c311288cd6b5eecbe36964cd",
+      "license": "AGPL-3.0",
+      "architecture": "Large TypeScript/React application, electron-builder, multiple preloads, IPC wrappers",
+      "electron": "44.4.5",
+      "files": 3001,
+      "endpoints": 279,
+      "complete": false,
+      "elapsedMs": 9496,
+      "peakRssMiB": 908,
+      "rssMiB": 907
+    }
+  ]
+}

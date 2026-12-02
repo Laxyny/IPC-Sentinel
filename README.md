@@ -28,9 +28,11 @@ IPC boundaries are easy to widen accidentally: a preload can forward arbitrary c
 
 **v0.2.0** adds application boundaries, bounded wrapper resolution and privileged-handler review evidence. See [v0.2 engineering and validation](docs/v0.2-engineering.md) and the [migration guide](docs/migration-v0.2.md).
 
+**0.2.1 is an unpublished maintenance candidate.** It hardens input reads and nesting limits, corrects quoted IPC aliases and URL classification, and adds an original regression benchmark. See the [security model](docs/security-model.md) and [benchmark methodology and measured results](https://github.com/Laxyny/IPC-Sentinel/blob/main/benchmarks/README.md). Benchmark assets are repository-only and are not installed with the CLI.
+
 ## Capabilities
 
-| Capability             | Published v0.1.0                | v0.2.0 candidate                                                           |
+| Capability             | Published v0.1.0                | Published v0.2.0                                                           |
 | ---------------------- | ------------------------------- | -------------------------------------------------------------------------- |
 | Application boundaries | One graph per scan              | Explicit roots and conservative Electron package detection                 |
 | Channel resolution     | Local constants and ESM aliases | Enums, local CommonJS registries, inherited tsconfig paths                 |
