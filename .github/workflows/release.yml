@@ -37,6 +37,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run validate
       - run: npm run test:coverage
+      - run: npm run benchmark:security -- --check
       - run: npm run test:real-world -- --fetch
       - run: npm audit --audit-level=moderate
   publish:

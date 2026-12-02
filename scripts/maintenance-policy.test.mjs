@@ -196,6 +196,13 @@ for (const [name, mutate] of [
     },
   ],
   [
+    'new lifecycle script',
+    (args) => {
+      args[3].packages['node_modules/typescript-eslint'].hasInstallScript =
+        true;
+    },
+  ],
+  [
     'unpaired Vitest',
     (args) => {
       args[1].devDependencies.vitest = '5.0.4';

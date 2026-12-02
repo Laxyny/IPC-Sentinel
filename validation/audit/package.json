@@ -1,0 +1,284 @@
+{
+  "id": "ipc-sentinel@0.2.1",
+  "name": "ipc-sentinel",
+  "version": "0.2.1",
+  "size": 82592,
+  "unpackedSize": 322085,
+  "shasum": "340379f2c75443304164e6ce8365c143cd42fa68",
+  "integrity": "sha512-4nmcEQ94vXSPas6xQHfxUyoM0TWOPOsJkoVc0uZbGVotBbLlwpUhu0Fb3dYTVuKf263Ud1RvzdCg2nmjMYgaeg==",
+  "filename": "ipc-sentinel-0.2.1.tgz",
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "size": 3711,
+      "mode": 420
+    },
+    {
+      "path": "LICENSE",
+      "size": 1082,
+      "mode": 420
+    },
+    {
+      "path": "README.md",
+      "size": 15947,
+      "mode": 420
+    },
+    {
+      "path": "SECURITY.md",
+      "size": 1942,
+      "mode": 420
+    },
+    {
+      "path": "dist/analysis.d.ts",
+      "size": 556,
+      "mode": 420
+    },
+    {
+      "path": "dist/analysis.js",
+      "size": 23054,
+      "mode": 420
+    },
+    {
+      "path": "dist/analysis.js.map",
+      "size": 42320,
+      "mode": 420
+    },
+    {
+      "path": "dist/cli.d.ts",
+      "size": 31,
+      "mode": 420
+    },
+    {
+      "path": "dist/cli.js",
+      "size": 4557,
+      "mode": 420
+    },
+    {
+      "path": "dist/cli.js.map",
+      "size": 8888,
+      "mode": 420
+    },
+    {
+      "path": "dist/config.d.ts",
+      "size": 351,
+      "mode": 420
+    },
+    {
+      "path": "dist/config.js",
+      "size": 5232,
+      "mode": 420
+    },
+    {
+      "path": "dist/config.js.map",
+      "size": 10589,
+      "mode": 420
+    },
+    {
+      "path": "dist/discovery.d.ts",
+      "size": 348,
+      "mode": 420
+    },
+    {
+      "path": "dist/discovery.js",
+      "size": 4540,
+      "mode": 420
+    },
+    {
+      "path": "dist/discovery.js.map",
+      "size": 8902,
+      "mode": 420
+    },
+    {
+      "path": "dist/formatters.d.ts",
+      "size": 249,
+      "mode": 420
+    },
+    {
+      "path": "dist/formatters.js",
+      "size": 3425,
+      "mode": 420
+    },
+    {
+      "path": "dist/formatters.js.map",
+      "size": 6405,
+      "mode": 420
+    },
+    {
+      "path": "dist/handler.d.ts",
+      "size": 438,
+      "mode": 420
+    },
+    {
+      "path": "dist/handler.js",
+      "size": 4599,
+      "mode": 420
+    },
+    {
+      "path": "dist/handler.js.map",
+      "size": 9134,
+      "mode": 420
+    },
+    {
+      "path": "dist/index.d.ts",
+      "size": 375,
+      "mode": 420
+    },
+    {
+      "path": "dist/index.js",
+      "size": 5153,
+      "mode": 420
+    },
+    {
+      "path": "dist/index.js.map",
+      "size": 10973,
+      "mode": 420
+    },
+    {
+      "path": "dist/input.d.ts",
+      "size": 165,
+      "mode": 420
+    },
+    {
+      "path": "dist/input.js",
+      "size": 1997,
+      "mode": 420
+    },
+    {
+      "path": "dist/input.js.map",
+      "size": 4228,
+      "mode": 420
+    },
+    {
+      "path": "dist/paths.d.ts",
+      "size": 130,
+      "mode": 420
+    },
+    {
+      "path": "dist/paths.js",
+      "size": 309,
+      "mode": 420
+    },
+    {
+      "path": "dist/paths.js.map",
+      "size": 864,
+      "mode": 420
+    },
+    {
+      "path": "dist/project.d.ts",
+      "size": 387,
+      "mode": 420
+    },
+    {
+      "path": "dist/project.js",
+      "size": 7069,
+      "mode": 420
+    },
+    {
+      "path": "dist/project.js.map",
+      "size": 14123,
+      "mode": 420
+    },
+    {
+      "path": "dist/rules.d.ts",
+      "size": 230,
+      "mode": 420
+    },
+    {
+      "path": "dist/rules.js",
+      "size": 3489,
+      "mode": 420
+    },
+    {
+      "path": "dist/rules.js.map",
+      "size": 4846,
+      "mode": 420
+    },
+    {
+      "path": "dist/semantic.d.ts",
+      "size": 1282,
+      "mode": 420
+    },
+    {
+      "path": "dist/semantic.js",
+      "size": 18198,
+      "mode": 420
+    },
+    {
+      "path": "dist/semantic.js.map",
+      "size": 36922,
+      "mode": 420
+    },
+    {
+      "path": "dist/types.d.ts",
+      "size": 2126,
+      "mode": 420
+    },
+    {
+      "path": "dist/types.js",
+      "size": 44,
+      "mode": 420
+    },
+    {
+      "path": "dist/types.js.map",
+      "size": 2182,
+      "mode": 420
+    },
+    {
+      "path": "dist/wrappers.d.ts",
+      "size": 392,
+      "mode": 420
+    },
+    {
+      "path": "dist/wrappers.js",
+      "size": 4292,
+      "mode": 420
+    },
+    {
+      "path": "dist/wrappers.js.map",
+      "size": 9033,
+      "mode": 420
+    },
+    {
+      "path": "docs/architecture.md",
+      "size": 5145,
+      "mode": 420
+    },
+    {
+      "path": "docs/ci-integration.md",
+      "size": 6155,
+      "mode": 420
+    },
+    {
+      "path": "docs/configuration.md",
+      "size": 6342,
+      "mode": 420
+    },
+    {
+      "path": "docs/migration-v0.2.md",
+      "size": 2433,
+      "mode": 420
+    },
+    {
+      "path": "docs/rules.md",
+      "size": 8368,
+      "mode": 420
+    },
+    {
+      "path": "docs/security-model.md",
+      "size": 3921,
+      "mode": 420
+    },
+    {
+      "path": "ipc-sentinel.schema.json",
+      "size": 2379,
+      "mode": 420
+    },
+    {
+      "path": "package.json",
+      "size": 2233,
+      "mode": 420
+    }
+  ],
+  "entryCount": 54,
+  "bundled": []
+}

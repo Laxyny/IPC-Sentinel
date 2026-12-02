@@ -1,0 +1,705 @@
+{
+  "package": "0.2.0",
+  "files": [
+    {
+      "file": "CHANGELOG.md",
+      "bytes": 2358,
+      "sha256": "dd86c7c8d99ee401d11fa310a8a52bf6daed27b8c9be9427db1c3f2fa3cf3674"
+    },
+    {
+      "file": "dist/analysis.d.ts",
+      "bytes": 556,
+      "sha256": "9255595b86bf3d2bea01bd499488885519884a8e3f8a810a01e7dd715096c68d"
+    },
+    {
+      "file": "dist/analysis.js",
+      "bytes": 22816,
+      "sha256": "15a19410c9116badc726253d7d14c4c496f57c5bb8d1b2e4670b23ee5629a5d5"
+    },
+    {
+      "file": "dist/analysis.js.map",
+      "bytes": 41831,
+      "sha256": "ea9d5c0b050d1d2d38d68e8460f448ecab36498a84bb6f129b156707fdc3694d"
+    },
+    {
+      "file": "dist/cli.d.ts",
+      "bytes": 31,
+      "sha256": "43e818adf60173644896298637f47b01d5819b17eda46eaa32d0c7d64724d012"
+    },
+    {
+      "file": "dist/cli.js",
+      "bytes": 4557,
+      "sha256": "59eaaf026aa7be187f03d55c0f9a20a2e633bc23ba2d1d29f28a731198721639"
+    },
+    {
+      "file": "dist/cli.js.map",
+      "bytes": 8888,
+      "sha256": "04c6401addb6e7e1791da265b1398b5798a127dadff7cfd48671ce6a9b0a020a"
+    },
+    {
+      "file": "dist/config.d.ts",
+      "bytes": 351,
+      "sha256": "be731af858e97cd014e777c922f6f866006f8f8488551e6de1be4f07412f5345"
+    },
+    {
+      "file": "dist/config.js",
+      "bytes": 5190,
+      "sha256": "a3c6518cc9d1f9efa256133d96a0537921241893a6c58f241512da25044b7c2e"
+    },
+    {
+      "file": "dist/config.js.map",
+      "bytes": 10534,
+      "sha256": "3811f3dd204419663565c66e42bd030cfe93a0883150fe8c341d883941efbd61"
+    },
+    {
+      "file": "dist/discovery.d.ts",
+      "bytes": 348,
+      "sha256": "5afe260825ef9ac8af8c36d90b517d4342d186f1cfe4e4a524fff07cd6fcefe3"
+    },
+    {
+      "file": "dist/discovery.js",
+      "bytes": 3990,
+      "sha256": "761f8fa39e0ccc854f48ab1dea6e15623456468f16822ef164c8ea59765e8c1f"
+    },
+    {
+      "file": "dist/discovery.js.map",
+      "bytes": 7791,
+      "sha256": "c52c7ad682e3bdb2466d5b6411d398ec4c90f8b569a4d7b893e74ecb70c07df9"
+    },
+    {
+      "file": "dist/formatters.d.ts",
+      "bytes": 249,
+      "sha256": "ca572c64b0363c6b6232ade5d5f3e8cd5211fe49bc412a377b29147839d10960"
+    },
+    {
+      "file": "dist/formatters.js",
+      "bytes": 3425,
+      "sha256": "77b5b594763c1ebda3f18bc507774ffc6e509384d47d3d1212c27117c8b43869"
+    },
+    {
+      "file": "dist/formatters.js.map",
+      "bytes": 6405,
+      "sha256": "d3cfedf6362b8e4be31a9e3f5c76b3378fdb03bf5eef74692e163f0be5e933f5"
+    },
+    {
+      "file": "dist/handler.d.ts",
+      "bytes": 438,
+      "sha256": "bd8a24c6ce3bde6fed8558c33f0bee749df64fb547bc62825468b111a835af10"
+    },
+    {
+      "file": "dist/handler.js",
+      "bytes": 4599,
+      "sha256": "7740286b66e0af46bf5596e2180e5c025ba8c06c460cdb9c1f820b4d06342714"
+    },
+    {
+      "file": "dist/handler.js.map",
+      "bytes": 9134,
+      "sha256": "e129aae755fc423a8979ce1a720ddaa52254a52a269b026cb33e0cc7fec4c167"
+    },
+    {
+      "file": "dist/index.d.ts",
+      "bytes": 375,
+      "sha256": "4db69816a23e6548dd7c51eec8b3d5a6af07c939cf4dbe05c4b3640b03d8b7ac"
+    },
+    {
+      "file": "dist/index.js",
+      "bytes": 5153,
+      "sha256": "95333db5f4712bb2a9fdb0dcb14c3fc5db6607730bf163a7e134cbb121602c26"
+    },
+    {
+      "file": "dist/index.js.map",
+      "bytes": 10973,
+      "sha256": "41836b32f70c6df542390febdf64dd21ed0b8b192be50fec283dd2afb7f82833"
+    },
+    {
+      "file": "dist/paths.d.ts",
+      "bytes": 130,
+      "sha256": "b59aca16022b9c163831ab2fa75b73b00fcde8893646c4e35e57ef91661637ca"
+    },
+    {
+      "file": "dist/paths.js",
+      "bytes": 309,
+      "sha256": "857b326ddee1c23c826e877714740e7e25d1b17b263288be7da065186635e828"
+    },
+    {
+      "file": "dist/paths.js.map",
+      "bytes": 864,
+      "sha256": "261644b374339ac53a8ec2e293619c236a968d9311ec8ffd278be0996eb9ef56"
+    },
+    {
+      "file": "dist/project.d.ts",
+      "bytes": 387,
+      "sha256": "a9176f88110d8448c46fef1f6b60a31436f933cd7af773fbafbeb325b1db23cb"
+    },
+    {
+      "file": "dist/project.js",
+      "bytes": 7069,
+      "sha256": "9a6bedcc3e7abab7d84d7ec0b6d4e960dfbf792eaa4da7e8c8b917038059fd53"
+    },
+    {
+      "file": "dist/project.js.map",
+      "bytes": 14123,
+      "sha256": "bc80d71251abbea0975f47a96c6bf717a38675272a9b35abd17a420ea74d6943"
+    },
+    {
+      "file": "dist/rules.d.ts",
+      "bytes": 230,
+      "sha256": "35b77805c91e0753074298de7e5d2755915cc749b72d4a7cfdded6b9b33a031c"
+    },
+    {
+      "file": "dist/rules.js",
+      "bytes": 3489,
+      "sha256": "af4c6e978863673a7bbad218a882211f7463ea29d2df867a5181ae599c23723e"
+    },
+    {
+      "file": "dist/rules.js.map",
+      "bytes": 4846,
+      "sha256": "cab45a4d699ef72f9ce9bd75b09a89ecf827f49f39071fcbfe519bc320491a36"
+    },
+    {
+      "file": "dist/semantic.d.ts",
+      "bytes": 1282,
+      "sha256": "ca783627523a642ff4eaafa2d3db06253cca4aa4b57d45e6aed531b239a75536"
+    },
+    {
+      "file": "dist/semantic.js",
+      "bytes": 17212,
+      "sha256": "2cdc23f73b83f9370fb42b426e3067f87ce6f32a7cf24d1c126056e56b20d2fc"
+    },
+    {
+      "file": "dist/semantic.js.map",
+      "bytes": 35160,
+      "sha256": "3de3a56c5f5b60dc195b435920fa9cb261efc5a16b37d0179942cd64207ec63b"
+    },
+    {
+      "file": "dist/types.d.ts",
+      "bytes": 2126,
+      "sha256": "ae34dadc6aca48c9ed1c9f955835aa5bb82c7ff2716c2e540ce9435bc52ecf13"
+    },
+    {
+      "file": "dist/types.js",
+      "bytes": 44,
+      "sha256": "01ae2a5b120382f9a648ced7ee8507493a134f216d100fc61600c6c9738235d2"
+    },
+    {
+      "file": "dist/types.js.map",
+      "bytes": 2182,
+      "sha256": "ec23761455626d74e01ed4075e8031f141bf9e936df30ee1438506ac568c46b5"
+    },
+    {
+      "file": "dist/wrappers.d.ts",
+      "bytes": 392,
+      "sha256": "78adc199394dfabd5713bdd9eb324142d33a1121d6ba83927db35fdb9d9634a5"
+    },
+    {
+      "file": "dist/wrappers.js",
+      "bytes": 4292,
+      "sha256": "49845612337518957c8fb34ffdbd106184b40c647810b8645d5f52c5d14b9802"
+    },
+    {
+      "file": "dist/wrappers.js.map",
+      "bytes": 9033,
+      "sha256": "3af012c3b13f3651c72b3a54991ec1696a7242aad157bb6dad7e0878ff9a978d"
+    },
+    {
+      "file": "docs/architecture.md",
+      "bytes": 5145,
+      "sha256": "cb698741c5e6a5180c95fe5499ea44ae8332bac0fd0021726dadaf181c97c9f7"
+    },
+    {
+      "file": "docs/ci-integration.md",
+      "bytes": 6155,
+      "sha256": "34d74cc685d71ae824a04e2ea9beac5f3901d55bb509af03e2733c3fa6e0ad26"
+    },
+    {
+      "file": "docs/configuration.md",
+      "bytes": 6342,
+      "sha256": "254c7761b43137dd6d230246d93dceb2cd9048422fe7a129341597609f8df303"
+    },
+    {
+      "file": "docs/dependabot-audit.md",
+      "bytes": 5073,
+      "sha256": "98e4eddeb7bec7844be6de2f90be2a47453c542eebdea31968836641c6e82f56"
+    },
+    {
+      "file": "docs/migration-v0.2.md",
+      "bytes": 2433,
+      "sha256": "f056bab786cf74da70d9f218a4b0fcda47c3c3bafb9a5818c9960093e23eb480"
+    },
+    {
+      "file": "docs/real-world-validation.md",
+      "bytes": 10771,
+      "sha256": "3745571e3f539502ea8a7b7342d919dcae2721f74f2ef632023aa6f6dfc836de"
+    },
+    {
+      "file": "docs/release-validation.md",
+      "bytes": 7246,
+      "sha256": "bf19271333a3b4bdefb17f3660efef8e5cb635895e6ecb6dad1c659e4bc3e459"
+    },
+    {
+      "file": "docs/research-and-positioning.md",
+      "bytes": 5680,
+      "sha256": "a0a7b4a098b82d48946b7860109a4fbfaa85b05948671aa08ab6e0dcea3c0f26"
+    },
+    {
+      "file": "docs/rules.md",
+      "bytes": 8368,
+      "sha256": "39f2042bdda9ce4e1de963effef3ad3cfe4d4e15c40e6f783a3bf9f8cb8085e0"
+    },
+    {
+      "file": "docs/v0.2-engineering.md",
+      "bytes": 14647,
+      "sha256": "516dd84ac8d145bfb3b9f2f00924a0175192129148defff562f6c4146694a4de"
+    },
+    {
+      "file": "ipc-sentinel.schema.json",
+      "bytes": 2042,
+      "sha256": "5cacd37066cae418c7c60fdfd8844b9c15ebf2b5851a060995c8b4e924dcd91d"
+    },
+    {
+      "file": "LICENSE",
+      "bytes": 1082,
+      "sha256": "ebf0e12f3bc9f2ede7520b9260daa1f176c3ab88aaf66fabea6f1a1690036b72"
+    },
+    {
+      "file": "package.json",
+      "bytes": 2024,
+      "sha256": "646b2455848b59feac5bd33411eb256952759e14c7a070369fa80db4430ae3df"
+    },
+    {
+      "file": "README.md",
+      "bytes": 15514,
+      "sha256": "0d026b923a675a858d2a433a0966d586201991826a8a06fbb91d4015c3be471b"
+    },
+    {
+      "file": "SECURITY.md",
+      "bytes": 1792,
+      "sha256": "ebb38ea7335b4c5e12c7ce2dd15d4e58bf02052be3b6faf73c14caa931ee240f"
+    }
+  ],
+  "urls": [
+    {
+      "file": "dist/formatters.js",
+      "line": 49,
+      "value": "https://json.schemastore.org/sarif-2.1.0.json",
+      "purpose": "report metadata or source literal",
+      "inTarball": true,
+      "reachableDuringNormalScan": true,
+      "initiatesRequest": false
+    },
+    {
+      "file": "dist/formatters.js",
+      "line": 57,
+      "value": "https://github.com/Laxyny/IPC-Sentinel",
+      "purpose": "report metadata or source literal",
+      "inTarball": true,
+      "reachableDuringNormalScan": true,
+      "initiatesRequest": false
+    },
+    {
+      "file": "dist/formatters.js.map",
+      "line": 1,
+      "value": "https://json.schemastore.org/sarif-2.1.0.json",
+      "purpose": "source-map copy",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "dist/formatters.js.map",
+      "line": 1,
+      "value": "https://github.com/Laxyny/IPC-Sentinel",
+      "purpose": "source-map copy",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "dist/rules.js",
+      "line": 72,
+      "value": "https://github.com/Laxyny/IPC-Sentinel/blob/main/docs/rules.md#${id.toLowerCase()}",
+      "purpose": "report metadata or source literal",
+      "inTarball": true,
+      "reachableDuringNormalScan": true,
+      "initiatesRequest": false
+    },
+    {
+      "file": "dist/rules.js.map",
+      "line": 1,
+      "value": "https://github.com/Laxyny/IPC-Sentinel/blob/main/docs/rules.md#${id.toLowerCase()}",
+      "purpose": "source-map copy",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/ci-integration.md",
+      "line": 62,
+      "value": "https://docs.npmjs.com/trusted-publishers/",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/dependabot-audit.md",
+      "line": 9,
+      "value": "https://github.com/Laxyny/IPC-Sentinel/pull/2",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/dependabot-audit.md",
+      "line": 10,
+      "value": "https://github.com/Laxyny/IPC-Sentinel/pull/3",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/dependabot-audit.md",
+      "line": 11,
+      "value": "https://github.com/Laxyny/IPC-Sentinel/pull/4",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/dependabot-audit.md",
+      "line": 12,
+      "value": "https://github.com/Laxyny/IPC-Sentinel/pull/5",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/dependabot-audit.md",
+      "line": 16,
+      "value": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/dependabot-audit.md",
+      "line": 18,
+      "value": "https://vitest.dev/guide/migration/",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/real-world-validation.md",
+      "line": 11,
+      "value": "https://github.com/electron/minimal-repro",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/real-world-validation.md",
+      "line": 12,
+      "value": "https://github.com/electron-vite/electron-vite-react",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/real-world-validation.md",
+      "line": 13,
+      "value": "https://github.com/electron/fiddle",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/real-world-validation.md",
+      "line": 14,
+      "value": "https://github.com/signalapp/Signal-Desktop",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/real-world-validation.md",
+      "line": 56,
+      "value": "https://www.electronjs.org/docs/latest/tutorial/security",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/release-validation.md",
+      "line": 51,
+      "value": "https://github.com/Laxyny/IPC-Sentinel/actions/runs/38184296099",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/research-and-positioning.md",
+      "line": 7,
+      "value": "https://github.com/doyensec/electronegativity",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/research-and-positioning.md",
+      "line": 8,
+      "value": "https://github.com/eslint-community/eslint-plugin-security",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/research-and-positioning.md",
+      "line": 9,
+      "value": "https://github.com/biw/eslint-plugin-electron-security",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/research-and-positioning.md",
+      "line": 10,
+      "value": "https://github.com/jsonnull/electron-trpc",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/research-and-positioning.md",
+      "line": 11,
+      "value": "https://github.com/MarshallOfSound/ipc",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/research-and-positioning.md",
+      "line": 14,
+      "value": "https://www.electronjs.org/docs/latest/tutorial/security",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/research-and-positioning.md",
+      "line": 14,
+      "value": "https://www.electronjs.org/docs/latest/api/ipc-main",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/research-and-positioning.md",
+      "line": 14,
+      "value": "https://www.electronjs.org/docs/latest/api/ipc-renderer",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/research-and-positioning.md",
+      "line": 14,
+      "value": "https://www.electronjs.org/docs/latest/api/context-bridge",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/research-and-positioning.md",
+      "line": 16,
+      "value": "https://www.electronjs.org/docs/latest/tutorial/fuses",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/research-and-positioning.md",
+      "line": 16,
+      "value": "https://www.electronforge.io/config/plugins/fuses",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/research-and-positioning.md",
+      "line": 16,
+      "value": "https://www.electron.build/v26/docs/tutorials/adding-electron-fuses/",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/research-and-positioning.md",
+      "line": 20,
+      "value": "https://github.com/microsoft/TypeScript/wiki/Using-the-Compiler-API",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/research-and-positioning.md",
+      "line": 30,
+      "value": "https://docs.npmjs.com/trusted-publishers/",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/v0.2-engineering.md",
+      "line": 23,
+      "value": "https://github.com/typescript-eslint/typescript-eslint/releases/tag/v8.71.2",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/v0.2-engineering.md",
+      "line": 23,
+      "value": "https://github.com/vitest-dev/vitest/releases/tag/v5.0.4",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/v0.2-engineering.md",
+      "line": 23,
+      "value": "https://github.com/vitest-dev/vitest/releases/tag/v5.0.5",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "docs/v0.2-engineering.md",
+      "line": 23,
+      "value": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "ipc-sentinel.schema.json",
+      "line": 2,
+      "value": "http://json-schema.org/draft-07/schema#",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "ipc-sentinel.schema.json",
+      "line": 3,
+      "value": "https://raw.githubusercontent.com/Laxyny/IPC-Sentinel/main/ipc-sentinel.schema.json",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "package.json",
+      "line": 10,
+      "value": "https://github.com/Laxyny/IPC-Sentinel.git",
+      "purpose": "package metadata",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "package.json",
+      "line": 13,
+      "value": "https://github.com/Laxyny/IPC-Sentinel/issues",
+      "purpose": "package metadata",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "package.json",
+      "line": 15,
+      "value": "https://github.com/Laxyny/IPC-Sentinel#readme",
+      "purpose": "package metadata",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "README.md",
+      "line": 9,
+      "value": "https://img.shields.io/npm/v/ipc-sentinel?style=flat-square&color=cb3837)](https://www.npmjs.com/package/ipc-sentinel",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "README.md",
+      "line": 10,
+      "value": "https://img.shields.io/badge/node-%E2%89%A522.13-339933?style=flat-square&logo=nodedotjs&logoColor=white)](#compatibility",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "README.md",
+      "line": 11,
+      "value": "https://img.shields.io/github/actions/workflow/status/Laxyny/IPC-Sentinel/ci.yml?branch=main&style=flat-square&label=CI&logo=github)](https://github.com/Laxyny/IPC-Sentinel/actions/workflows/ci.yml",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "README.md",
+      "line": 12,
+      "value": "https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    },
+    {
+      "file": "README.md",
+      "line": 13,
+      "value": "https://img.shields.io/badge/reports-SARIF%202.1.0-8b5cf6?style=flat-square)](docs/ci-integration.md",
+      "purpose": "documentation or schema",
+      "inTarball": true,
+      "reachableDuringNormalScan": false,
+      "initiatesRequest": false
+    }
+  ]
+}

@@ -1,4 +1,5 @@
-import { lstat, readdir, readFile, realpath } from 'node:fs/promises';
+import { lstat, opendir, realpath } from 'node:fs/promises';
+import { inside, readInput } from './input.js';
 import path from 'node:path';
 import picomatch from 'picomatch';
 import { defaultExcludes } from './config.js';
@@ -37,10 +38,28 @@ export async function discover(
   let bytes = 0;
   let visited = 0;
   let stopped = false;
-  async function walk(dir: string): Promise<void> {
+  async function walk(dir: string, depth = 0): Promise<void> {
     let entries;
     try {
-      entries = await readdir(dir, { withFileTypes: true });
+      if (depth > 128 || !inside(root, await realpath(dir))) {
+        issues.push({
+          file: slash(path.relative(root, dir)),
+          message: 'Directory depth or scope limit reached',
+        });
+        return;
+      }
+      entries = [];
+      for await (const entry of await opendir(dir)) {
+        if (++visited > 100000) {
+          issues.push({
+            file: '.',
+            message: 'Directory entry limit (100000) reached',
+          });
+          stopped = true;
+          return;
+        }
+        entries.push(entry);
+      }
     } catch {
       issues.push({
         file: slash(path.relative(root, dir)) || '.',
@@ -51,14 +70,6 @@ export async function discover(
     entries.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
     for (const entry of entries) {
       if (stopped) return;
-      if (++visited > 100000) {
-        issues.push({
-          file: '.',
-          message: 'Directory entry limit (100000) reached',
-        });
-        stopped = true;
-        return;
-      }
       const file = path.join(dir, entry.name);
       const rel = slash(path.relative(root, file));
       if (excludes(rel) || (entry.isDirectory() && excludes(`${rel}/`)))
@@ -68,7 +79,7 @@ export async function discover(
         continue;
       }
       if (entry.isDirectory()) {
-        await walk(file);
+        await walk(file, depth + 1);
         continue;
       }
       if (
@@ -107,7 +118,15 @@ export async function discover(
           stopped = true;
           return;
         }
-        const text = await readFile(file, 'utf8');
+        const text = await readInput(
+          file,
+          Math.min(
+            config.maxFileBytes ?? 2 * 1024 * 1024,
+            (config.maxTotalBytes ?? 32 * 1024 * 1024) - bytes,
+          ),
+          root,
+          stat,
+        );
         bytes += Buffer.byteLength(text);
         sources.set(file, text);
       } catch {

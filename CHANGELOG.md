@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.1 - Unreleased
+
+- Make compiled-test prerequisites deterministic with one Vitest global build and independent clean-checkout checks for test, coverage, full validation, benchmark and packed installation commands.
+- Reuse discovery metadata instead of a duplicate `lstat`, retaining all file boundaries and change checks, with replacement/growth regression coverage.
+
+- Bound actual source/configuration reads, check file identity and canonical source containment, and limit directory depth and configuration collections.
+- Report observed parser nesting exhaustion as incomplete analysis instead of throwing an uncaught RangeError; use iterative shared AST traversal.
+- Resolve quoted/computed string Electron destructuring aliases; normalize static URL protocols and ignore inherited Object.prototype preference names.
+- Add an original, local 39-scenario IPC benchmark with separate security, architectural, review and unsupported results, baseline measurements and CI regression checks.
+- Reject newly introduced dependency lifecycle scripts in opt-in patch maintenance.
+- Update development tooling, including cross-spawn 7.1.2 (patched line starts at 7.1.0) to address GHSA-ghv9-86vm-4v8m; runtime dependencies are unchanged.
+- Correct supported-version/security documentation, narrow packaged documentation to user-facing guides and make package validation version-aware.
+
+Compatibility: no new rules, report schema or exit-code changes. Very large configuration collections and directory trees deeper than 128 levels are now rejected or reported incomplete. Corrected findings can change existing baselines. This candidate has not been published; publication requires maintainer approval.
+
 ## 0.2.0 - 2026-10-19
 
 - Resolve enum channels, bounded local CommonJS exports and simple forwarded IPC wrappers at caller locations.

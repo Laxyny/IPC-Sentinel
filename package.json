@@ -1,6 +1,6 @@
 {
   "name": "ipc-sentinel",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Local-first Electron IPC relationship and security analysis",
   "type": "module",
   "license": "MIT",
@@ -36,7 +36,12 @@
   },
   "files": [
     "dist",
-    "docs",
+    "docs/architecture.md",
+    "docs/ci-integration.md",
+    "docs/configuration.md",
+    "docs/migration-v0.2.md",
+    "docs/rules.md",
+    "docs/security-model.md",
     "README.md",
     "LICENSE",
     "CHANGELOG.md",
@@ -52,11 +57,13 @@
     "test": "vitest run",
     "test:maintenance": "node --test scripts/maintenance-policy.test.mjs",
     "test:coverage": "vitest run --coverage",
-    "test:package": "node scripts/package-test.mjs",
-    "benchmark": "node scripts/benchmark.mjs",
-    "test:real-world": "node scripts/real-world.mjs --check",
-    "validate": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run test:maintenance && npm run build && npm run test:package",
-    "prepack": "npm run build"
+    "test:package": "npm run build && node scripts/package-test.mjs",
+    "benchmark": "npm run build && node scripts/benchmark.mjs",
+    "test:real-world": "npm run build && node scripts/real-world.mjs --check",
+    "validate": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run test:maintenance && npm run test:package",
+    "validate:clean": "node scripts/validate-clean.mjs",
+    "prepack": "npm run build",
+    "benchmark:security": "npm run build && node benchmarks/run.mjs"
   },
   "dependencies": {
     "picomatch": "4.0.7",
@@ -65,12 +72,12 @@
   "devDependencies": {
     "@types/node": "22.20.7",
     "@types/picomatch": "4.0.3",
-    "@vitest/coverage-v8": "5.0.5",
+    "@vitest/coverage-v8": "5.1.0",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
     "eslint": "10.15.0",
-    "prettier": "3.9.10",
+    "prettier": "3.10.1",
     "typescript-eslint": "8.74.0",
-    "vitest": "5.0.5"
+    "vitest": "5.1.0"
   }
 }

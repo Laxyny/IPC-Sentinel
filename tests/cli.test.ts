@@ -1,18 +1,12 @@
-import { execFileSync, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { mkdtemp, readFile, mkdir, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
+import { version } from '../src/index.js';
 const cli = path.resolve('dist/cli.js');
 const run = (...args: string[]) =>
   spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });
-beforeAll(() => {
-  execFileSync(process.execPath, [
-    'node_modules/typescript/bin/tsc',
-    '-p',
-    'tsconfig.build.json',
-  ]);
-});
 describe('built CLI', () => {
   it('accepts explicit application roots and keeps verbose machine output parseable', async () => {
     const root = await mkdtemp(
@@ -48,7 +42,7 @@ describe('built CLI', () => {
   });
   it('documents commands and returns its real version', () => {
     expect(run('--help').stdout).toContain('--fail-on');
-    expect(run('--version').stdout.trim()).toBe('0.2.0');
+    expect(run('--version').stdout.trim()).toBe(version);
     expect(run('rules').stdout).toContain('IPC009');
     expect(run('explain', 'IPC001').status).toBe(0);
   });

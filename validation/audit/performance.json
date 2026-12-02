@@ -1,0 +1,171 @@
+{
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "results": [
+    {
+      "files": 10,
+      "round": 0,
+      "implementation": "baseline",
+      "elapsedMs": 40.154499999999985,
+      "peakRssMiB": 87.48046875,
+      "endpoints": 20,
+      "findings": 0
+    },
+    {
+      "files": 10,
+      "round": 0,
+      "implementation": "candidate",
+      "elapsedMs": 40.95940000000002,
+      "peakRssMiB": 87.4375,
+      "endpoints": 20,
+      "findings": 0
+    },
+    {
+      "files": 10,
+      "round": 1,
+      "implementation": "candidate",
+      "elapsedMs": 39.73490000000001,
+      "peakRssMiB": 87.6875,
+      "endpoints": 20,
+      "findings": 0
+    },
+    {
+      "files": 10,
+      "round": 1,
+      "implementation": "baseline",
+      "elapsedMs": 35.06569999999999,
+      "peakRssMiB": 87.62890625,
+      "endpoints": 20,
+      "findings": 0
+    },
+    {
+      "files": 10,
+      "round": 2,
+      "implementation": "baseline",
+      "elapsedMs": 35.15689999999998,
+      "peakRssMiB": 87.41796875,
+      "endpoints": 20,
+      "findings": 0
+    },
+    {
+      "files": 10,
+      "round": 2,
+      "implementation": "candidate",
+      "elapsedMs": 41.647999999999996,
+      "peakRssMiB": 87.9765625,
+      "endpoints": 20,
+      "findings": 0
+    },
+    {
+      "files": 100,
+      "round": 0,
+      "implementation": "baseline",
+      "elapsedMs": 89.85519999999997,
+      "peakRssMiB": 93.984375,
+      "endpoints": 200,
+      "findings": 0
+    },
+    {
+      "files": 100,
+      "round": 0,
+      "implementation": "candidate",
+      "elapsedMs": 120.0512,
+      "peakRssMiB": 94.59765625,
+      "endpoints": 200,
+      "findings": 0
+    },
+    {
+      "files": 100,
+      "round": 1,
+      "implementation": "candidate",
+      "elapsedMs": 124.8132,
+      "peakRssMiB": 94.640625,
+      "endpoints": 200,
+      "findings": 0
+    },
+    {
+      "files": 100,
+      "round": 1,
+      "implementation": "baseline",
+      "elapsedMs": 88.51509999999996,
+      "peakRssMiB": 93.828125,
+      "endpoints": 200,
+      "findings": 0
+    },
+    {
+      "files": 100,
+      "round": 2,
+      "implementation": "baseline",
+      "elapsedMs": 90.80859999999998,
+      "peakRssMiB": 93.76953125,
+      "endpoints": 200,
+      "findings": 0
+    },
+    {
+      "files": 100,
+      "round": 2,
+      "implementation": "candidate",
+      "elapsedMs": 130.10619999999997,
+      "peakRssMiB": 94.63671875,
+      "endpoints": 200,
+      "findings": 0
+    },
+    {
+      "files": 1000,
+      "round": 0,
+      "implementation": "baseline",
+      "elapsedMs": 463.106,
+      "peakRssMiB": 131.69140625,
+      "endpoints": 2000,
+      "findings": 0
+    },
+    {
+      "files": 1000,
+      "round": 0,
+      "implementation": "candidate",
+      "elapsedMs": 697.0083,
+      "peakRssMiB": 132.29296875,
+      "endpoints": 2000,
+      "findings": 0
+    },
+    {
+      "files": 1000,
+      "round": 1,
+      "implementation": "candidate",
+      "elapsedMs": 734.5114,
+      "peakRssMiB": 132.58203125,
+      "endpoints": 2000,
+      "findings": 0
+    },
+    {
+      "files": 1000,
+      "round": 1,
+      "implementation": "baseline",
+      "elapsedMs": 444.80249999999995,
+      "peakRssMiB": 132.33984375,
+      "endpoints": 2000,
+      "findings": 0
+    },
+    {
+      "files": 1000,
+      "round": 2,
+      "implementation": "baseline",
+      "elapsedMs": 444.4938,
+      "peakRssMiB": 131.8359375,
+      "endpoints": 2000,
+      "findings": 0
+    },
+    {
+      "files": 1000,
+      "round": 2,
+      "implementation": "candidate",
+      "elapsedMs": 744.5550000000001,
+      "peakRssMiB": 131.76953125,
+      "endpoints": 2000,
+      "findings": 0
+    }
+  ]
+}
