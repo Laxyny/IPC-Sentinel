@@ -6,6 +6,7 @@ import {
   access,
   lstat,
   rename,
+  realpath,
 } from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
@@ -14,7 +15,10 @@ import { scanProject, validateConfig } from '../src/index.js';
 import { readInput } from '../src/input.js';
 import { execFileSync } from 'node:child_process';
 
-const project = () => mkdtemp(path.join(os.tmpdir(), 'ipc-boundary-'));
+// Match discovery's canonical-root contract (e.g. /var -> /private/var on macOS,
+// or junction-backed runner temp directories on Windows).
+const project = async () =>
+  realpath(await mkdtemp(path.join(os.tmpdir(), 'ipc-boundary-')));
 it('rejects a replaced or grown file when reusing the discovery snapshot', async () => {
   const root = await project();
   const file = path.join(root, 'app.js');
